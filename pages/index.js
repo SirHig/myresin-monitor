@@ -150,7 +150,13 @@ function ChartPanel({ title, history, color, loading }) {
         <ResponsiveContainer width="100%" height={280}>
           <LineChart data={filtered} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#2a2a32" />
-            <XAxis dataKey="date" tickFormatter={xFmt} tick={{ fill: '#94a3b8', fontSize: 11 }} tickCount={8} stroke="#2a2a32" />
+            <XAxis
+              dataKey="date"
+              tickFormatter={xFmt}
+              tick={{ fill: '#94a3b8', fontSize: 11 }}
+              interval={Math.max(0, Math.floor(filtered.length / 8) - 1)}
+              stroke="#2a2a32"
+            />
             <YAxis domain={yDomain} tick={{ fill: '#94a3b8', fontSize: 11 }} stroke="#2a2a32"
               tickFormatter={(v) => `${v}¢`} width={50} />
             <Tooltip content={<CustomTooltip />} />
